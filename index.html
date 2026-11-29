@@ -1,0 +1,887 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>November 2026 Installation and Working Claude API and Hermes Agent Guide</title>
+  <meta name="description" content="Step-by-step November 2026 guide: install Hermes Agent, set up the Claude API, and connect both with an API key or a Claude Code subscription. Copy-ready commands for Windows, macOS, Linux and Termux.">
+  <meta name="theme-color" content="#0b0d17">
+  <meta name="color-scheme" content="dark light">
+  <link rel="canonical" href="https://esp046-cyber.github.io/claude-hermesagentguide/">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hermes + Claude Guide">
+  <meta property="og:title" content="November 2026 Installation and Working Claude API and Hermes Agent Guide">
+  <meta property="og:description" content="Install Hermes Agent, set up the Claude API and connect both. Copy-ready commands, OS tabs, a saved checklist and troubleshooting.">
+  <meta property="og:url" content="https://esp046-cyber.github.io/claude-hermesagentguide/">
+  <meta property="og:image" content="https://esp046-cyber.github.io/claude-hermesagentguide/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Hermes + Claude Guide, November 2026 edition">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="November 2026 Installation and Working Claude API and Hermes Agent Guide">
+  <meta name="twitter:description" content="Install Hermes Agent, set up the Claude API and connect both.">
+  <meta name="twitter:image" content="https://esp046-cyber.github.io/claude-hermesagentguide/images/og-image.png">
+
+  <!-- Icons & PWA -->
+  <link rel="icon" href="./favicon.ico" sizes="any">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="./favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="./favicon-16x16.png" type="image/png" sizes="16x16">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Hermes + Claude">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+  <script>
+    /* Apply saved or system theme before first paint (no flash). */
+    (function () {
+      try {
+        var t = JSON.parse(localStorage.getItem('hcg:theme'));
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m) m.setAttribute('content', t === 'light' ? '#f5f6fd' : '#0b0d17');
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="./css/styles.css">
+  <noscript>
+    <style>.panel, .os-pane, .fix { display: block !important; } .tabs-bar, .search, .actions { display: none !important; }</style>
+  </noscript>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div id="banners">
+    <div class="banner banner-offline" id="offlineBanner" role="status" hidden>
+      You're offline. The guide is still available from your device.
+    </div>
+    <div class="banner banner-update" id="updateBanner" role="status" hidden>
+      <span>A new version of the guide is ready.</span>
+      <button type="button" class="btn" id="updateBtn">Update now</button>
+      <button type="button" class="btn btn-ghost" id="updateDismiss" aria-label="Dismiss update notice">Later</button>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="wrap">
+      <div class="brand">
+        <img src="./icons/icon-96.png" width="38" height="38" alt="">
+        <div class="brand-text">
+          <strong>Hermes + Claude Guide</strong>
+          <span>November 2026 edition</span>
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="installBtn" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>
+          <span>Install app</span>
+        </button>
+        <button type="button" class="btn btn-icon" id="themeBtn" aria-label="Switch to light theme" title="Toggle theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Updated November 2026</div>
+      <h1>Installation and Working <span class="grad">Claude API</span> and <span class="grad">Hermes Agent</span> Guide</h1>
+      <p class="lede">Install Hermes Agent, get the Claude API working, then connect the two with an API key or a Claude Code subscription. Every command is copy-ready.</p>
+      <ul class="chips" aria-label="Key versions">
+        <li class="chip">API version <b>2026-10-21</b></li>
+        <li class="chip">Python <b>&gt;=3.11,&lt;3.15</b></li>
+        <li class="chip">Subscription plugin needs Hermes <b>0.21.4+</b></li>
+      </ul>
+      <div class="search" role="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="search" type="search" placeholder="Search commands, models, errors…" aria-label="Search the guide" autocomplete="off" spellcheck="false" enterkeyhint="search">
+        <span class="search-count" id="searchCount" aria-live="polite"></span>
+      </div>
+    </div>
+  </section>
+
+  <div class="tabs-bar">
+    <div class="wrap">
+      <div class="tabs" role="tablist" aria-label="Guide sections" id="tabs">
+        <button class="tab" role="tab" id="tab-start" aria-controls="panel-start" aria-selected="true" data-tab="start"><span class="n">00</span>Overview</button>
+        <button class="tab" role="tab" id="tab-hermes" aria-controls="panel-hermes" aria-selected="false" tabindex="-1" data-tab="hermes"><span class="n">01</span>Hermes install</button>
+        <button class="tab" role="tab" id="tab-claude" aria-controls="panel-claude" aria-selected="false" tabindex="-1" data-tab="claude"><span class="n">02</span>Claude API</button>
+        <button class="tab" role="tab" id="tab-connect" aria-controls="panel-connect" aria-selected="false" tabindex="-1" data-tab="connect"><span class="n">03</span>Connect</button>
+        <button class="tab" role="tab" id="tab-fix" aria-controls="panel-fix" aria-selected="false" tabindex="-1" data-tab="fix"><span class="n">04</span>Troubleshoot</button>
+        <button class="tab" role="tab" id="tab-checklist" aria-controls="panel-checklist" aria-selected="false" tabindex="-1" data-tab="checklist"><span class="n">05</span>Checklist</button>
+      </div>
+    </div>
+  </div>
+
+  <main id="main" tabindex="-1">
+    <div class="wrap">
+
+      <div class="empty" id="noResults" hidden>
+        <h2>No matches</h2>
+        <p>Try a shorter search, like <code>doctor</code>, <code>PATH</code> or <code>effort</code>.</p>
+      </div>
+
+      <!-- ================= 00 OVERVIEW ================= -->
+      <section class="panel is-active" id="panel-start" role="tabpanel" aria-labelledby="tab-start">
+        <div class="panel-head">
+          <h2>Start here</h2>
+          <p>Three jobs, in order. Do them in one sitting and you'll have a working agent backed by Claude.</p>
+        </div>
+
+        <div class="grid grid-3" style="margin-bottom:16px">
+          <a class="card card-link" href="#hermes" data-goto="hermes">
+            <h3><span class="step-no">1</span>Install Hermes Agent</h3>
+            <p>One command on macOS, Linux, WSL2 or Windows. Verify with <code>hermes doctor</code>.</p>
+            <span class="go">Open step 1 →</span>
+          </a>
+          <a class="card card-link" href="#claude" data-goto="claude">
+            <h3><span class="step-no">2</span>Get the Claude API working</h3>
+            <p>Create a key, install an SDK, and run a request on the current model lineup.</p>
+            <span class="go">Open step 2 →</span>
+          </a>
+          <a class="card card-link" href="#connect" data-goto="connect">
+            <h3><span class="step-no">3</span>Connect them</h3>
+            <p>Use an API key, or a Claude Code subscription through the DirectSDK plugin.</p>
+            <span class="go">Open step 3 →</span>
+          </a>
+        </div>
+
+        <div class="stack">
+          <div class="card" id="iosHint" hidden>
+            <h3>Install on iPhone or iPad</h3>
+            <p>Tap the <b>Share</b> button in Safari, then <b>Add to Home Screen</b>. The guide then works offline.</p>
+            <button type="button" class="btn" id="iosHintClose">Got it</button>
+          </div>
+
+          <div class="card">
+            <h3>Your setup progress</h3>
+            <div class="progress-row">
+              <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="overviewBar"><div></div></div>
+              <span class="progress-label" id="overviewText">0%</span>
+            </div>
+            <p style="color:var(--muted)">Ticks are saved on this device only. <a href="#checklist" data-goto="checklist">Open the checklist</a>.</p>
+          </div>
+
+          <div class="card">
+            <h3>Versions at a glance</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Item</th><th>Value</th><th>Notes</th></tr></thead>
+                <tbody>
+                  <tr><td>Hermes runtime</td><td><code>Python 3.14</code></td><td>Declared range is <code>&gt;=3.11,&lt;3.15</code>, but first-party installs run on 3.14.</td></tr>
+                  <tr><td>Claude API version</td><td><code>2026-10-21</code></td><td>Sent as the <code>anthropic-version</code> header. The SDKs set it for you.</td></tr>
+                  <tr><td>Claude models</td><td><code>claude-opus-5-5</code> and siblings</td><td>1M context, 128K max output, adaptive thinking with <code>effort</code>.</td></tr>
+                  <tr><td>Subscription route</td><td>Hermes <code>0.21.4+</code></td><td>Needs the Claude Code CLI and the DirectSDK plugin. Experimental.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Sources and how to read this guide</h3>
+            <p>Hermes install steps and the Claude thinking and effort parameters were checked against the official docs. If an installer or API response ever disagrees with this page, trust the official source.</p>
+            <ul class="tidy">
+              <li><a href="https://hermes-agent.nousresearch.com/docs/getting-started/installation" rel="noopener" target="_blank">Hermes Agent: installation docs</a></li>
+              <li><a href="https://platform.claude.com/docs/en/build-with-claude/adaptive-thinking" rel="noopener" target="_blank">Claude: adaptive thinking</a></li>
+              <li><a href="https://platform.claude.com/docs/en/build-with-claude/effort-per-message" rel="noopener" target="_blank">Claude: effort and per-message effort</a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 01 HERMES ================= -->
+      <section class="panel" id="panel-hermes" role="tabpanel" aria-labelledby="tab-hermes">
+        <div class="panel-head">
+          <h2>Install Hermes Agent</h2>
+          <p>Hermes Agent by Nous Research. Pick your OS once and the whole guide remembers it.</p>
+        </div>
+
+        <div class="stack">
+          <div class="card">
+            <h3>Before you start</h3>
+            <ul class="tidy">
+              <li><b>macOS, Linux, WSL2:</b> Git, <code>curl</code>, <code>tar</code> and a SHA-256 utility. The installer always downloads its own pinned <code>uv</code>.</li>
+              <li><b>Python:</b> the declared range is <code>&gt;=3.11,&lt;3.15</code>. Current first-party installs run on Python 3.14, and the range is not a promise that 3.11 to 3.13 are supported at runtime.</li>
+              <li><b>Windows:</b> if Git is missing, the script can install a pinned Git for Windows archive.</li>
+              <li><b>Linux (glibc):</b> if <code>libatomic.so.1</code> is missing, the installer installs the distro package. Interactive runs ask for <code>sudo</code> once.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3><span class="step-no">1</span>Install the CLI</h3>
+            <div class="tabgroup" data-group="os">
+              <div class="seg" role="tablist" aria-label="Operating system">
+                <button type="button" role="tab" data-value="windows">Windows</button>
+                <button type="button" role="tab" data-value="macos">macOS</button>
+                <button type="button" role="tab" data-value="linux">Linux / WSL2</button>
+                <button type="button" role="tab" data-value="termux">Android Termux</button>
+              </div>
+
+              <div class="os-pane" data-value="windows">
+                <h4 class="os-label">Windows</h4>
+                <p>Open PowerShell and run the native installer:</p>
+                <div class="code" data-lang="powershell"><pre><code>iex (irm https://hermes-agent.nousresearch.com/install.ps1)</code></pre></div>
+                <p>Open a <b>new</b> PowerShell window so the PATH change loads, then start Hermes:</p>
+                <div class="code" data-lang="powershell"><pre><code>hermes</code></pre></div>
+                <div class="callout"><strong>Prefer WSL2?</strong>Open your WSL2 distro and use the Linux tab instead. Both work.</div>
+              </div>
+
+              <div class="os-pane" data-value="macos">
+                <h4 class="os-label">macOS</h4>
+                <div class="code" data-lang="bash"><pre><code>curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash</code></pre></div>
+                <p>Reload your shell, then start Hermes:</p>
+                <div class="code" data-lang="bash"><pre><code>source ~/.zshrc
+hermes</code></pre></div>
+                <div class="callout"><strong>Using bash on macOS?</strong>Run <code>source ~/.bashrc</code> instead.</div>
+              </div>
+
+              <div class="os-pane" data-value="linux">
+                <h4 class="os-label">Linux / WSL2</h4>
+                <div class="code" data-lang="bash"><pre><code>curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash</code></pre></div>
+                <p>Reload your shell, then start Hermes:</p>
+                <div class="code" data-lang="bash"><pre><code>source ~/.bashrc
+hermes</code></pre></div>
+                <div class="callout"><strong>Using zsh?</strong>Run <code>source ~/.zshrc</code> instead.</div>
+              </div>
+
+              <div class="os-pane" data-value="termux">
+                <h4 class="os-label">Android Termux</h4>
+                <p>Termux (aarch64 only) uses a package, not the install scripts. First configure the signed Termux APT repository as described in the <a href="https://hermes-agent.nousresearch.com/docs/getting-started/installation" target="_blank" rel="noopener">official install docs</a>, then:</p>
+                <div class="code" data-lang="bash"><pre><code>pkg install hermes-agent</code></pre></div>
+                <div class="callout warn"><strong>Don't run install.sh in Termux</strong>The desktop and server scripts are not the Termux install path.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Desktop app (optional)</h3>
+            <ul class="tidy">
+              <li><b>macOS:</b> macOS 13 or later on Apple Silicon. Open the DMG and copy <code>Hermes Agent.app</code> to Applications.</li>
+              <li><b>Windows:</b> Windows 11 22H2 or later, x64 or ARM64. Install from the Microsoft Store or open the <code>.appinstaller</code> file.</li>
+              <li><b>Already installed the CLI?</b> Launch the desktop app with:</li>
+            </ul>
+            <div class="code" data-lang="bash"><pre><code>hermes desktop</code></pre></div>
+            <p>Intel Macs and Windows versions before 22H2 should use the source installers above or WSL2.</p>
+          </div>
+
+          <div class="card">
+            <h3>Servers and unattended installs</h3>
+            <p>Skip every prompt with <code>--non-interactive</code> (POSIX) or <code>-NonInteractive</code> (Windows).</p>
+            <div class="tabgroup" data-group="os">
+              <div class="seg" role="tablist" aria-label="Operating system for unattended install">
+                <button type="button" role="tab" data-value="windows">Windows</button>
+                <button type="button" role="tab" data-value="macos">macOS</button>
+                <button type="button" role="tab" data-value="linux">Linux / WSL2</button>
+              </div>
+              <div class="os-pane" data-value="windows">
+                <h4 class="os-label">Windows (unattended)</h4>
+                <div class="code" data-lang="powershell"><pre><code>&amp; ([scriptblock]::Create((irm https://hermes-agent.nousresearch.com/install.ps1))) -NonInteractive</code></pre></div>
+                <p>Add <code>-IncludeDesktop</code> to build the desktop app from source as well.</p>
+              </div>
+              <div class="os-pane" data-value="macos">
+                <h4 class="os-label">macOS (unattended)</h4>
+                <div class="code" data-lang="bash"><pre><code>curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash -s -- --non-interactive</code></pre></div>
+                <p>Add <code>--include-desktop</code> to build the desktop app from source as well.</p>
+              </div>
+              <div class="os-pane" data-value="linux">
+                <h4 class="os-label">Linux / WSL2 (unattended)</h4>
+                <div class="code" data-lang="bash"><pre><code>curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash -s -- --non-interactive</code></pre></div>
+                <p>Add <code>--include-desktop</code> to build the desktop app from source as well.</p>
+              </div>
+            </div>
+
+            <h4 style="margin-top:18px">Choose where Hermes keeps its data</h4>
+            <p><code>HERMES_HOME</code> sets the user data directory. The default is <code>~/.hermes/</code> on POSIX and <code>%LOCALAPPDATA%\hermes\</code> on Windows.</p>
+            <div class="code" data-lang="bash"><pre><code>export HERMES_HOME="$HOME/hermes-data"</code></pre></div>
+
+            <h4 style="margin-top:18px">Run as a service user (Linux)</h4>
+            <ol class="tidy">
+              <li>As an administrator, install the prerequisites and any Chromium libraries you need.</li>
+              <li>As the service user, run the installer, then put the launcher on PATH and check it:</li>
+            </ol>
+            <div class="code" data-lang="bash"><pre><code>curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash -s -- --non-interactive
+export PATH="$HOME/.local/bin:$PATH"
+hermes doctor</code></pre></div>
+            <ol class="tidy" start="3">
+              <li>As an administrator, keep that user's services running after logout:</li>
+            </ol>
+            <div class="code" data-lang="bash"><pre><code>sudo loginctl enable-linger SERVICE_USER</code></pre></div>
+            <p>Replace <code>SERVICE_USER</code> with the account name.</p>
+
+            <h4 style="margin-top:18px">Other installer flags</h4>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>POSIX</th><th>Windows</th><th>What it does</th></tr></thead>
+                <tbody>
+                  <tr><td><code>--channel main</code></td><td><code>-Channel main</code></td><td>Install the tip of <code>main</code> instead of the latest stable release. Also <code>HERMES_INSTALL_CHANNEL=main</code>.</td></tr>
+                  <tr><td><code>--skip-browser</code></td><td><code>-SkipBrowser</code></td><td>Leave out browser tools.</td></tr>
+                  <tr><td><code>--skip-computer-use</code></td><td><code>-SkipComputerUse</code></td><td>Leave out the computer-use driver.</td></tr>
+                  <tr><td><code>--verbose</code></td><td><code>-Verbose</code></td><td>Stream all output. Also <code>HERMES_INSTALL_VERBOSE=1</code>.</td></tr>
+                  <tr><td><code>--dir</code></td><td><code>-HermesHome</code>, <code>-InstallDir</code></td><td>Choose the source checkout (POSIX) or the data and install folders (Windows).</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3><span class="step-no">2</span>Verify and maintain</h3>
+            <div class="code" data-lang="bash"><pre><code><span class="tok-c"># Reports what is missing and how to fix it</span>
+hermes doctor
+
+<span class="tok-c"># Update to the latest release</span>
+hermes update
+
+<span class="tok-c"># After an update: check the config, then migrate anything missing</span>
+hermes config check
+hermes config migrate</code></pre></div>
+            <div class="callout ok"><strong>Good sign</strong>A clean <code>hermes doctor</code> means you're ready for step 2.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 02 CLAUDE API ================= -->
+      <section class="panel" id="panel-claude" role="tabpanel" aria-labelledby="tab-claude">
+        <div class="panel-head">
+          <h2>Get the Claude API working</h2>
+          <p>Create a key, set it once, install an SDK, then run a request. The model picker below rewrites every example on this tab.</p>
+        </div>
+
+        <div class="stack">
+          <div class="card">
+            <h3><span class="step-no">1</span>Create an API key</h3>
+            <ol class="tidy">
+              <li>Sign in to the Claude Console and add billing or credits to your workspace.</li>
+              <li>Create a new API key and copy it right away. It starts with <code>sk-ant-</code> and is shown once.</li>
+            </ol>
+            <div class="callout danger"><strong>Keep it secret</strong>Never commit a key to Git, and never paste one into a public repo or a front-end file. This guide's own repo is public.</div>
+          </div>
+
+          <div class="card">
+            <h3><span class="step-no">2</span>Set <code>ANTHROPIC_API_KEY</code></h3>
+            <div class="tabgroup" data-group="os">
+              <div class="seg" role="tablist" aria-label="Operating system for environment variable">
+                <button type="button" role="tab" data-value="windows">Windows</button>
+                <button type="button" role="tab" data-value="macos">macOS</button>
+                <button type="button" role="tab" data-value="linux">Linux / Termux</button>
+              </div>
+              <div class="os-pane" data-value="windows">
+                <h4 class="os-label">Windows</h4>
+                <p>Save it for future terminals, then open a new PowerShell window:</p>
+                <div class="code" data-lang="powershell"><pre><code>setx ANTHROPIC_API_KEY "sk-ant-your-key-here"</code></pre></div>
+                <p>Or set it for the current window only:</p>
+                <div class="code" data-lang="powershell"><pre><code>$env:ANTHROPIC_API_KEY = "sk-ant-your-key-here"</code></pre></div>
+              </div>
+              <div class="os-pane" data-value="macos">
+                <h4 class="os-label">macOS</h4>
+                <div class="code" data-lang="bash"><pre><code>echo 'export ANTHROPIC_API_KEY="sk-ant-your-key-here"' &gt;&gt; ~/.zshrc
+source ~/.zshrc</code></pre></div>
+              </div>
+              <div class="os-pane" data-value="linux">
+                <h4 class="os-label">Linux / Termux</h4>
+                <div class="code" data-lang="bash"><pre><code>echo 'export ANTHROPIC_API_KEY="sk-ant-your-key-here"' &gt;&gt; ~/.bashrc
+source ~/.bashrc</code></pre></div>
+              </div>
+            </div>
+            <p>Replace the placeholder with your real key. Check it loaded: <code>echo $ANTHROPIC_API_KEY</code> (PowerShell: <code>$env:ANTHROPIC_API_KEY</code>).</p>
+          </div>
+
+          <div class="card">
+            <h3><span class="step-no">3</span>Install an SDK</h3>
+            <div class="code" data-lang="bash"><pre><code><span class="tok-c"># Python</span>
+pip install anthropic
+
+<span class="tok-c"># Node.js / TypeScript</span>
+npm install @anthropic-ai/sdk</code></pre></div>
+            <p>Both SDKs read <code>ANTHROPIC_API_KEY</code> automatically and set the API version header for you.</p>
+          </div>
+
+          <div class="card">
+            <h3><span class="step-no">4</span>Pick a model and effort</h3>
+            <div class="controls">
+              <div class="field">
+                <label for="modelSelect">Model</label>
+                <select id="modelSelect">
+                  <option value="claude-opus-5-5" data-price="$4 / $20 per MTok" data-note="Recommended default for agentic coding and knowledge work" data-effort="medium" selected>Claude Opus 5.5</option>
+                  <option value="claude-sonnet-5-5" data-price="$2 / $10 per MTok" data-note="Fast, balanced production work" data-effort="high">Claude Sonnet 5.5</option>
+                  <option value="claude-haiku-5-5" data-price="from $0.10 / $0.50 per MTok" data-note="High-volume routing and sub-agents" data-effort="medium">Claude Haiku 5.5</option>
+                  <option value="claude-fable-5-2" data-price="$8 / $40 per MTok" data-note="Hardest reasoning and long-horizon agents" data-effort="high">Claude Fable 5.2</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="effortSelect">Effort</label>
+                <select id="effortSelect">
+                  <option value="low">low: fastest, cheapest</option>
+                  <option value="medium" selected>medium: balanced</option>
+                  <option value="high">high: deepest reasoning</option>
+                </select>
+              </div>
+            </div>
+            <p class="pill-note" id="modelSummary" aria-live="polite"></p>
+          </div>
+
+          <div class="card">
+            <h3>Model lineup, November 2026</h3>
+            <p>All four models share a 1M-token context window, 128K max output, and adaptive thinking with the <code>effort</code> parameter. Fixed thinking budgets are rejected, so don't send <code>budget_tokens</code>.</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Model</th><th>API id</th><th>Input / output per MTok</th><th>Best for</th></tr></thead>
+                <tbody>
+                  <tr><td>Claude Fable 5.2</td><td><code>claude-fable-5-2</code></td><td>$8 / $40<br><small>Fast mode, about 2.5× faster: $16 / $80</small></td><td>Hardest reasoning and long-horizon agents</td></tr>
+                  <tr><td>Claude Opus 5.5</td><td><code>claude-opus-5-5</code></td><td>$4 / $20</td><td>Recommended default for agentic coding and knowledge work</td></tr>
+                  <tr><td>Claude Sonnet 5.5</td><td><code>claude-sonnet-5-5</code></td><td>$2 / $10</td><td>Fast, balanced production work</td></tr>
+                  <tr><td>Claude Haiku 5.5</td><td><code>claude-haiku-5-5</code></td><td>from $0.10 / $0.50</td><td>High-volume routing and sub-agents</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3><span class="step-no">5</span>Run a working request</h3>
+            <p>Every example turns on adaptive thinking with <code>thinking: {"type": "adaptive"}</code> and sets depth with <code>output_config.effort</code>.</p>
+            <div class="tabgroup" data-group="lang">
+              <div class="seg" role="tablist" aria-label="Language">
+                <button type="button" role="tab" data-value="curl">curl</button>
+                <button type="button" role="tab" data-value="python">Python</button>
+                <button type="button" role="tab" data-value="node">Node.js</button>
+              </div>
+
+              <div class="os-pane" data-value="curl">
+                <h4 class="os-label">curl</h4>
+                <h4>Basic request</h4>
+                <div class="code" data-lang="bash"><pre><code>curl https://api.anthropic.com/v1/messages \
+  -H "x-api-key: $ANTHROPIC_API_KEY" \
+  -H "anthropic-version: 2026-10-21" \
+  -H "content-type: application/json" \
+  -d '{
+    "model": "<span class="slot-model">claude-opus-5-5</span>",
+    "max_tokens": 4096,
+    "thinking": {"type": "adaptive"},
+    "output_config": {"effort": "<span class="slot-effort">medium</span>"},
+    "messages": [
+      {"role": "user", "content": "In two sentences, what is adaptive thinking?"}
+    ]
+  }'</code></pre></div>
+                <p>The answer is in the <code>content</code> blocks where <code>type</code> is <code>"text"</code>.</p>
+                <h4>Tool use: step one</h4>
+                <div class="code" data-lang="bash"><pre><code>curl https://api.anthropic.com/v1/messages \
+  -H "x-api-key: $ANTHROPIC_API_KEY" \
+  -H "anthropic-version: 2026-10-21" \
+  -H "content-type: application/json" \
+  -d '{
+    "model": "<span class="slot-model">claude-opus-5-5</span>",
+    "max_tokens": 2048,
+    "thinking": {"type": "adaptive"},
+    "output_config": {"effort": "<span class="slot-effort">medium</span>"},
+    "tools": [{
+      "name": "get_utc_time",
+      "description": "Returns the current UTC time as an ISO 8601 string.",
+      "input_schema": {"type": "object", "properties": {}}
+    }],
+    "messages": [
+      {"role": "user", "content": "What time is it in UTC right now?"}
+    ]
+  }'</code></pre></div>
+                <p>A working response has <code>"stop_reason": "tool_use"</code> and a <code>tool_use</code> block. The Python and Node.js tabs run the whole loop, including sending back the result.</p>
+              </div>
+
+              <div class="os-pane" data-value="python">
+                <h4 class="os-label">Python</h4>
+                <h4>Basic request</h4>
+                <div class="code" data-lang="python"><pre><code><span class="tok-c"># claude_test.py  ·  run: python claude_test.py</span>
+import anthropic
+
+client = anthropic.Anthropic()  <span class="tok-c"># reads ANTHROPIC_API_KEY</span>
+
+response = client.messages.create(
+    model="<span class="slot-model">claude-opus-5-5</span>",
+    max_tokens=4096,
+    thinking={"type": "adaptive"},
+    output_config={"effort": "<span class="slot-effort">medium</span>"},
+    messages=[{"role": "user", "content": "In two sentences, what is adaptive thinking?"}],
+)
+
+for block in response.content:
+    if block.type == "text":
+        print(block.text)</code></pre></div>
+                <h4>Tool use: full loop</h4>
+                <div class="code" data-lang="python"><pre><code><span class="tok-c"># claude_tools.py  ·  run: python claude_tools.py</span>
+from datetime import datetime, timezone
+import anthropic
+
+client = anthropic.Anthropic()
+
+tools = [{
+    "name": "get_utc_time",
+    "description": "Returns the current UTC time as an ISO 8601 string.",
+    "input_schema": {"type": "object", "properties": {}},
+}]
+messages = [{"role": "user", "content": "What time is it in UTC right now?"}]
+
+while True:
+    response = client.messages.create(
+        model="<span class="slot-model">claude-opus-5-5</span>",
+        max_tokens=2048,
+        thinking={"type": "adaptive"},
+        output_config={"effort": "<span class="slot-effort">medium</span>"},
+        tools=tools,
+        messages=messages,
+    )
+    <span class="tok-c"># Send the full content back, including any thinking blocks</span>
+    messages.append({"role": "assistant", "content": response.content})
+    if response.stop_reason != "tool_use":
+        break
+
+    results = []
+    for block in response.content:
+        if block.type == "tool_use":
+            results.append({
+                "type": "tool_result",
+                "tool_use_id": block.id,
+                "content": datetime.now(timezone.utc).isoformat(),
+            })
+    messages.append({"role": "user", "content": results})
+
+print("".join(b.text for b in response.content if b.type == "text"))</code></pre></div>
+              </div>
+
+              <div class="os-pane" data-value="node">
+                <h4 class="os-label">Node.js</h4>
+                <p>Save the files as <code>.mjs</code> so top-level <code>await</code> works. First run <code>npm install @anthropic-ai/sdk</code>.</p>
+                <h4>Basic request</h4>
+                <div class="code" data-lang="javascript"><pre><code><span class="tok-c">// claude-test.mjs  ·  run: node claude-test.mjs</span>
+import Anthropic from "@anthropic-ai/sdk";
+
+const client = new Anthropic(); <span class="tok-c">// reads ANTHROPIC_API_KEY</span>
+
+const response = await client.messages.create({
+  model: "<span class="slot-model">claude-opus-5-5</span>",
+  max_tokens: 4096,
+  thinking: { type: "adaptive" },
+  output_config: { effort: "<span class="slot-effort">medium</span>" },
+  messages: [
+    { role: "user", content: "In two sentences, what is adaptive thinking?" },
+  ],
+});
+
+for (const block of response.content) {
+  if (block.type === "text") console.log(block.text);
+}</code></pre></div>
+                <h4>Tool use: full loop</h4>
+                <div class="code" data-lang="javascript"><pre><code><span class="tok-c">// claude-tools.mjs  ·  run: node claude-tools.mjs</span>
+import Anthropic from "@anthropic-ai/sdk";
+
+const client = new Anthropic();
+
+const tools = [{
+  name: "get_utc_time",
+  description: "Returns the current UTC time as an ISO 8601 string.",
+  input_schema: { type: "object", properties: {} },
+}];
+const messages = [{ role: "user", content: "What time is it in UTC right now?" }];
+
+let response;
+while (true) {
+  response = await client.messages.create({
+    model: "<span class="slot-model">claude-opus-5-5</span>",
+    max_tokens: 2048,
+    thinking: { type: "adaptive" },
+    output_config: { effort: "<span class="slot-effort">medium</span>" },
+    tools,
+    messages,
+  });
+  <span class="tok-c">// Send the full content back, including any thinking blocks</span>
+  messages.push({ role: "assistant", content: response.content });
+  if (response.stop_reason !== "tool_use") break;
+
+  const results = response.content
+    .filter((b) => b.type === "tool_use")
+    .map((b) => ({
+      type: "tool_result",
+      tool_use_id: b.id,
+      content: new Date().toISOString(),
+    }));
+  messages.push({ role: "user", content: results });
+}
+
+console.log(response.content.filter((b) => b.type === "text").map((b) => b.text).join(""));</code></pre></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Choosing an effort level</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Effort</th><th>Use it for</th></tr></thead>
+                <tbody>
+                  <tr><td><code>low</code></td><td>Routing, classification, quick lookups, simple tool calls.</td></tr>
+                  <tr><td><code>medium</code></td><td>Everyday coding and knowledge work. Default on Opus 5.5 and Haiku 5.5.</td></tr>
+                  <tr><td><code>high</code></td><td>Hard debugging, long analysis, multi-step agents. Default on most other models.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Some models also accept <code>xhigh</code> and <code>max</code>. Availability varies by model, so check the effort docs before relying on them.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 03 CONNECT ================= -->
+      <section class="panel" id="panel-connect" role="tabpanel" aria-labelledby="tab-connect">
+        <div class="panel-head">
+          <h2>Connect Claude to Hermes Agent</h2>
+          <p>Two routes. Option A is the stable one. Option B lets you use a Claude Code subscription with no API key, but it is experimental.</p>
+        </div>
+
+        <div class="stack">
+          <div class="card">
+            <h3>Which option?</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th></th><th>A: API key</th><th>B: Claude Code subscription</th></tr></thead>
+                <tbody>
+                  <tr><td>Needs</td><td>An Anthropic API key</td><td>Claude Code CLI signed in, Hermes <code>0.21.4+</code></td></tr>
+                  <tr><td>Billing</td><td>Per token on your API account</td><td>Your Claude plan, not per-token API billing</td></tr>
+                  <tr><td>Status</td><td>Standard</td><td>Experimental plugin</td></tr>
+                  <tr><td>Pick it when</td><td>You want the dependable path or run on a server</td><td>You already pay for Claude Code and want to reuse it</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Option A: Direct Anthropic API key</h3>
+            <h4><span class="step-no" style="display:inline-grid;margin-right:8px">1</span>Store the key in Hermes</h4>
+            <div class="code" data-lang="bash"><pre><code>hermes config set ANTHROPIC_API_KEY sk-ant-your-key-here</code></pre></div>
+            <h4 style="margin-top:14px"><span class="step-no" style="display:inline-grid;margin-right:8px">2</span>Choose the model</h4>
+            <div class="code" data-lang="bash"><pre><code>hermes model</code></pre></div>
+            <p>Select <b>Anthropic</b>, then <code>claude-opus-5-5</code> or <code>claude-sonnet-5-5</code>.</p>
+            <h4><span class="step-no" style="display:inline-grid;margin-right:8px">3</span>Test it</h4>
+            <div class="code" data-lang="bash"><pre><code>hermes</code></pre></div>
+            <p>At the prompt, send: <code>Reply with the single word: ready</code>. A reply means the key and model work. Then confirm:</p>
+            <div class="code" data-lang="bash"><pre><code>hermes doctor</code></pre></div>
+          </div>
+
+          <div class="card">
+            <h3>Option B: Claude Code subscription (DirectSDK plugin)</h3>
+            <div class="callout warn"><strong>Experimental</strong>This is a third-party plugin. Read its source before installing, and check Anthropic's current terms for how your plan may be used.</div>
+
+            <h4><span class="step-no" style="display:inline-grid;margin-right:8px">1</span>Make sure Hermes is 0.21.4 or newer</h4>
+            <div class="code" data-lang="bash"><pre><code>hermes update
+hermes --version</code></pre></div>
+            <h4><span class="step-no" style="display:inline-grid;margin-right:8px">2</span>Install Claude Code and sign in</h4>
+            <div class="code" data-lang="bash"><pre><code>npm install -g @anthropic-ai/claude-code
+claude auth login</code></pre></div>
+            <h4><span class="step-no" style="display:inline-grid;margin-right:8px">3</span>Install the pinned plugin</h4>
+            <div class="code" data-lang="bash"><pre><code>hermes plugins install claude-subscription-directsdk</code></pre></div>
+            <h4><span class="step-no" style="display:inline-grid;margin-right:8px">4</span>Select the provider</h4>
+            <div class="code" data-lang="bash"><pre><code>hermes model</code></pre></div>
+            <p>Choose <b>Claude Subscription DirectSDK (Experimental)</b>.</p>
+            <h4><span class="step-no" style="display:inline-grid;margin-right:8px">5</span>Create a profile and verify</h4>
+            <div class="code" data-lang="bash"><pre><code>hermes profile create claude-opus</code></pre></div>
+            <p>Start Hermes under that profile (run <code>hermes profile --help</code> for the exact switch on your version) and send a short check such as <code>Reply with the single word: ready</code>.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 04 TROUBLESHOOT ================= -->
+      <section class="panel" id="panel-fix" role="tabpanel" aria-labelledby="tab-fix">
+        <div class="panel-head">
+          <h2>Troubleshooting and diagnostics</h2>
+          <p>Pick the symptom you're seeing. Each fix ends with a command that proves it worked.</p>
+        </div>
+
+        <div class="stack">
+          <div class="card">
+            <h3>What are you seeing?</h3>
+            <div class="symptoms" role="group" aria-label="Symptoms">
+              <button type="button" class="symptom" data-fix="fix-path" aria-pressed="false">hermes: command not found<small>After install</small></button>
+              <button type="button" class="symptom" data-fix="fix-key" aria-pressed="false">401 or missing API key<small>Claude requests fail</small></button>
+              <button type="button" class="symptom" data-fix="fix-migrate" aria-pressed="false">Config errors after an update<small>Missing or renamed settings</small></button>
+              <button type="button" class="symptom" data-fix="fix-thinking" aria-pressed="false">400 error about thinking budget<small>Claude 5.5 and 5.2 models</small></button>
+              <button type="button" class="symptom" data-fix="fix-installer" aria-pressed="false">Installer fails or stops<small>Missing tools or libraries</small></button>
+              <button type="button" class="symptom" data-fix="fix-linger" aria-pressed="false">Service dies after logout<small>Linux servers</small></button>
+              <button type="button" class="symptom" data-fix="fix-termux" aria-pressed="false">Termux install problems<small>Android</small></button>
+              <button type="button" class="symptom" data-fix="fix-plugin" aria-pressed="false">Subscription provider not listed<small>Option B</small></button>
+            </div>
+
+            <div class="fix" id="fix-path">
+              <h3>hermes: command not found</h3>
+              <p><b>Cause:</b> your shell hasn't reloaded PATH since the install.</p>
+              <div class="code" data-lang="bash"><pre><code>source ~/.bashrc   <span class="tok-c"># or: source ~/.zshrc</span>
+hermes doctor</code></pre></div>
+              <p>On Windows, close PowerShell and open a new window. If it's still missing on Linux or macOS, add the launcher directory by hand:</p>
+              <div class="code" data-lang="bash"><pre><code>export PATH="$HOME/.local/bin:$PATH"
+hermes doctor</code></pre></div>
+            </div>
+
+            <div class="fix" id="fix-key">
+              <h3>401 error or "missing API key"</h3>
+              <p><b>Cause:</b> the key isn't set where the program looks, or it was pasted wrong.</p>
+              <ol class="tidy">
+                <li>Check the shell sees it: <code>echo $ANTHROPIC_API_KEY</code> (PowerShell: <code>$env:ANTHROPIC_API_KEY</code>). It should start with <code>sk-ant-</code>.</li>
+                <li>On Windows, <code>setx</code> only affects <b>new</b> windows. Open a new PowerShell.</li>
+                <li>For Hermes, store the key in its own config:</li>
+              </ol>
+              <div class="code" data-lang="bash"><pre><code>hermes config set ANTHROPIC_API_KEY sk-ant-your-key-here
+hermes doctor</code></pre></div>
+              <p>Also check there are no stray spaces or quotes in the key, and that your workspace has billing or credits.</p>
+            </div>
+
+            <div class="fix" id="fix-migrate">
+              <h3>Config errors after an update</h3>
+              <p><b>Cause:</b> a new release expects settings your old config doesn't have yet.</p>
+              <div class="code" data-lang="bash"><pre><code>hermes config check
+hermes config migrate
+hermes doctor</code></pre></div>
+            </div>
+
+            <div class="fix" id="fix-thinking">
+              <h3>400 error about a thinking budget</h3>
+              <p><b>Cause:</b> Claude 5.5 and 5.2 models reject a fixed thinking budget. Use adaptive thinking and control depth with <code>effort</code>.</p>
+              <div class="code" data-lang="json"><pre><code><span class="tok-c">// Remove this:</span>
+"thinking": {"type": "enabled", "budget_tokens": 8000}
+
+<span class="tok-c">// Use this instead:</span>
+"thinking": {"type": "adaptive"},
+"output_config": {"effort": "<span class="slot-effort">medium</span>"}</code></pre></div>
+              <p>In the SDKs, the same change is <code>thinking={"type": "adaptive"}</code> plus <code>output_config={"effort": "medium"}</code>.</p>
+            </div>
+
+            <div class="fix" id="fix-installer">
+              <h3>Installer fails or stops</h3>
+              <p><b>Cause:</b> usually a missing prerequisite. Check each one:</p>
+              <div class="code" data-lang="bash"><pre><code>git --version
+curl --version
+tar --version
+sha256sum --version   <span class="tok-c"># macOS: shasum -a 256 --version</span></code></pre></div>
+              <p>On glibc Linux, a missing <code>libatomic.so.1</code> is installed for you, but only if <code>sudo</code> is available. Re-run with full output to see where it stops:</p>
+              <div class="code" data-lang="bash"><pre><code>curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash -s -- --verbose</code></pre></div>
+            </div>
+
+            <div class="fix" id="fix-linger">
+              <h3>Service stops after you log out</h3>
+              <p><b>Cause:</b> Linux user services end with the session unless lingering is on. An administrator runs:</p>
+              <div class="code" data-lang="bash"><pre><code>sudo loginctl enable-linger SERVICE_USER</code></pre></div>
+              <p>Replace <code>SERVICE_USER</code> with the account, then log out and confirm it keeps running.</p>
+            </div>
+
+            <div class="fix" id="fix-termux">
+              <h3>Termux install problems</h3>
+              <p><b>Cause:</b> Termux doesn't use the install scripts. It needs aarch64 and the signed Termux APT repository, then:</p>
+              <div class="code" data-lang="bash"><pre><code>pkg install hermes-agent</code></pre></div>
+              <p>Follow the repository setup in the <a href="https://hermes-agent.nousresearch.com/docs/getting-started/installation" target="_blank" rel="noopener">official install docs</a> first.</p>
+            </div>
+
+            <div class="fix" id="fix-plugin">
+              <h3>"Claude Subscription DirectSDK" isn't in the model list</h3>
+              <ol class="tidy">
+                <li>Hermes must be <code>0.21.4</code> or newer: <code>hermes update</code>.</li>
+                <li>Claude Code must be signed in: run <code>claude auth login</code>.</li>
+                <li>The plugin must be installed, then the picker re-run:</li>
+              </ol>
+              <div class="code" data-lang="bash"><pre><code>hermes plugins install claude-subscription-directsdk
+hermes model</code></pre></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>The <code>hermes doctor</code> routine</h3>
+            <details open>
+              <summary>Run it first, every time</summary>
+              <div>
+                <div class="code" data-lang="bash"><pre><code>hermes doctor</code></pre></div>
+                <p>It reports what's missing and how to fix it, and shows where your installation came from. Work through its messages from the top and re-run until it's clean.</p>
+              </div>
+            </details>
+            <details>
+              <summary>After every update</summary>
+              <div>
+                <div class="code" data-lang="bash"><pre><code>hermes update
+hermes config check
+hermes config migrate
+hermes doctor</code></pre></div>
+              </div>
+            </details>
+            <details>
+              <summary>Before blaming Hermes</summary>
+              <div>
+                <p>Test the key outside Hermes with the <b>curl</b> example on the Claude API tab. If curl works but Hermes doesn't, the problem is in Hermes config. If curl fails too, the problem is the key, billing or network.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 05 CHECKLIST ================= -->
+      <section class="panel" id="panel-checklist" role="tabpanel" aria-labelledby="tab-checklist">
+        <div class="panel-head">
+          <h2>Setup checklist</h2>
+          <p>Tick things off as you go. Progress is saved on this device.</p>
+        </div>
+
+        <div class="card">
+          <div class="progress-row">
+            <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar"><div></div></div>
+            <span class="progress-label" id="progressText">0%</span>
+          </div>
+
+          <div class="check-group">
+            <h3>1 · Hermes Agent</h3>
+            <label class="check"><input type="checkbox" data-check="h-prereq"><span><b>Prerequisites are in place</b><small>Git, curl, tar and a SHA-256 tool (Windows can install Git for you).</small></span></label>
+            <label class="check"><input type="checkbox" data-check="h-install"><span><b>Ran the installer</b><small>install.sh on macOS, Linux and WSL2, install.ps1 on Windows.</small></span></label>
+            <label class="check"><input type="checkbox" data-check="h-shell"><span><b>Reloaded the shell</b><small>source ~/.bashrc or ~/.zshrc, or a new PowerShell window.</small></span></label>
+            <label class="check"><input type="checkbox" data-check="h-doctor"><span><b><code>hermes doctor</code> is clean</b><small>Fix anything it reports and run it again.</small></span></label>
+          </div>
+
+          <div class="check-group">
+            <h3>2 · Claude API</h3>
+            <label class="check"><input type="checkbox" data-check="c-key"><span><b>Created an API key</b><small>Starts with sk-ant-. Stored somewhere private.</small></span></label>
+            <label class="check"><input type="checkbox" data-check="c-env"><span><b>Set <code>ANTHROPIC_API_KEY</code></b><small>Open a new terminal and confirm it prints.</small></span></label>
+            <label class="check"><input type="checkbox" data-check="c-sdk"><span><b>Installed an SDK</b><small>pip install anthropic or npm install @anthropic-ai/sdk.</small></span></label>
+            <label class="check"><input type="checkbox" data-check="c-test"><span><b>A test request returned a reply</b><small>Use the curl, Python or Node.js example.</small></span></label>
+          </div>
+
+          <div class="check-group">
+            <h3>3A · Connect with an API key</h3>
+            <label class="check"><input type="checkbox" data-check="a-key"><span><b>Stored the key in Hermes</b><small>hermes config set ANTHROPIC_API_KEY …</small></span></label>
+            <label class="check"><input type="checkbox" data-check="a-model"><span><b>Chose a Claude model</b><small>hermes model, then claude-opus-5-5 or claude-sonnet-5-5.</small></span></label>
+            <label class="check"><input type="checkbox" data-check="a-verify"><span><b>Hermes answered a test prompt</b><small>Then run hermes doctor once more.</small></span></label>
+          </div>
+
+          <div class="check-group">
+            <h3>3B · Connect with a Claude Code subscription (optional)</h3>
+            <label class="check"><input type="checkbox" data-check="b-version"><span><b>Hermes is 0.21.4 or newer</b><small>hermes update.</small></span></label>
+            <label class="check"><input type="checkbox" data-check="b-cli"><span><b>Claude Code installed and signed in</b><small>npm install -g @anthropic-ai/claude-code, then claude auth login.</small></span></label>
+            <label class="check"><input type="checkbox" data-check="b-plugin"><span><b>Installed the DirectSDK plugin</b><small>hermes plugins install claude-subscription-directsdk.</small></span></label>
+            <label class="check"><input type="checkbox" data-check="b-provider"><span><b>Selected the provider</b><small>hermes model, then Claude Subscription DirectSDK (Experimental).</small></span></label>
+            <label class="check"><input type="checkbox" data-check="b-profile"><span><b>Created the profile and verified a reply</b><small>hermes profile create claude-opus.</small></span></label>
+          </div>
+
+          <button type="button" class="btn" id="resetChecklist">Reset checklist</button>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>November 2026 edition · works offline once loaded</span>
+      <span>Commands follow the official Hermes Agent and Claude docs.</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./js/app.js" defer></script>
+</body>
+</html>

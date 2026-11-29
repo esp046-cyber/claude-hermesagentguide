@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Hermes + Claude Guide</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1f2550"/>
+      <stop offset="1" stop-color="#090b16"/>
+    </linearGradient>
+    <linearGradient id="teal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5cf0d8"/>
+      <stop offset="1" stop-color="#2bb8ff"/>
+    </linearGradient>
+    <linearGradient id="amber" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffc46b"/>
+      <stop offset="1" stop-color="#ff7a3d"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <path d="M150 170 L282 256 L150 342" fill="none" stroke="url(#teal)" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="236" y="338" width="132" height="40" rx="20" fill="url(#amber)"/>
+  <path d="M380 112 C384 148 394 158 430 162 C394 166 384 176 380 212 C376 176 366 166 330 162 C366 158 376 148 380 112Z" fill="url(#amber)"/>
+</svg>
